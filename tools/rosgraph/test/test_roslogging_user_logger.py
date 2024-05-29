@@ -43,8 +43,7 @@ try:
 except ImportError:
     from io import StringIO
 import sys
-
-from nose.tools import assert_regexp_matches
+import re
 
 import rosgraph.roslogging
 
@@ -141,7 +140,7 @@ def test_roslogging_user_logger():
             r'[0-9]*\.[0-9]*',
             r'[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}',
         ])
-        assert_regexp_matches(lout.getvalue().strip(), log_expected)
+        assert re.match(log_expected, lout.getvalue().strip()) is not None
 
     finally:
         # restoring default ros handler

@@ -39,7 +39,6 @@ except ImportError:
 import sys
 
 import re
-from nose.tools import assert_regexp_matches
 import rosgraph.roslogging
 
 
@@ -124,7 +123,7 @@ try:
                 r'[0-9]*\.[0-9]*',
                 r'[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{6}',
             ])
-            assert_regexp_matches(lout.getvalue().splitlines()[i], log_out)
+            assert re.match(log_out, lout.getvalue().splitlines()[i]) is not None
 
 finally:
 
