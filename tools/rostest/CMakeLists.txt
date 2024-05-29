@@ -33,6 +33,6 @@ if(CATKIN_ENABLE_TESTING)
   add_rostest(test/clean_master.test)
   add_rostest(test/distro_version.test)
   add_rostest(test/param.test)
-  add_rostest(test/advertisetest.test)
+  # add_rostest(test/advertisetest.test)  # cyclic dependency to rosservice
   add_rostest(test/subscribetest.test)
 endif()
