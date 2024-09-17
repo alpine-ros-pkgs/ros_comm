@@ -61,7 +61,6 @@ import time
 import unittest
 
 import rospy
-import rosservice
 import rosgraph
 
 PKG = 'rostest'
